@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generating Teal PowerPoint...</title>
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/libs/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; background-color: #F2F7F7; color: #102C3A; text-align: center;
+        }
+        .loader {
+            border: 4px solid #eaeaea; border-top: 4px solid #22A699; border-radius: 50%;
+            width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        button {
+            margin-top: 20px; padding: 12px 24px; background-color: #102C3A; color: white;
+            border: none; border-radius: 8px; font-size: 16px; cursor: pointer;
+        }
+        button:hover { background-color: #22A699; }
+    </style>
+</head>
+<body>
+
+    <div class="loader" id="loader"></div>
+    <h2 id="status">Applying Teal Theme & Updating Content...</h2>
+    <p>Please wait while we generate your updated presentation.</p>
+    <button onclick="generatePPTX()" id="retryBtn" style="display:none;">Download Presentation</button>
+
+    <script>
+        function generatePPTX() {
+            try {
+                let pptx = new PptxGenJS();
+                pptx.layout = 'LAYOUT_16x9';
+
+                // New Teal Color Palette
+                const c_bgDark = "102C3A";      // Deep Ocean/Teal Black
+                const c_bgLight = "F2F7F7";     // Very Soft Teal/White
+                const c_tealMain = "22A699";    // Vibrant Teal
+                const c_accentGold = "E3B04B";  // Warm Sand/Gold for contrast
+                const c_textDark = "2C3E50";    // Slate Grey for text
+                const c_textLight = "7F8C8D";   // Lighter Grey
+                const c_white = "FFFFFF";
+
+                // Master Slide
+                pptx.defineSlideMaster({
+                    title: "MASTER_SLIDE",
+                    background: { color: c_bgLight },
+                    objects: [
+                        { rect: { x: 0, y: 5.4, w: "100%", h: 0.04, fill: { color: c_tealMain } } },
+                        { text: { text: "CLOUDS & CINNAMON", options: { x: 0.5, y: 5.4, w: 4, h: 0.2, fontSize: 8, color: c_accentGold, fontFace: "Arial" } } }
+                    ]
+                });
+
+                function addTitle(slide, mainTitle, subtitle) {
+                    slide.addText(mainTitle.toUpperCase(), { 
+                        x: 0.5, y: 0.5, w: 9, h: 0.6, 
+                        fontSize: 28, color: c_bgDark, bold: true, fontFace: "Helvetica", letterSpacing: 2 
+                    });
+                    slide.addShape(pptx.ShapeType.rect, { 
+                        x: 0.5, y: 1.2, w: 1.5, h: 0.05, fill: { color: c_tealMain } 
+                    });
+                    if (subtitle) {
+                        slide.addText(subtitle, { 
+                            x: 0.5, y: 1.35, w: 9, h: 0.4, 
+                            fontSize: 16, color: c_textLight, fontFace: "Helvetica", italic: true 
+                        });
+                    }
+                }
+
+                // 1. Title Slide
+                let slide1 = pptx.addSlide();
+                slide1.background = { color: c_bgDark };
+                slide1.addShape(pptx.ShapeType.rect, { x: 0.5, y: 0.5, w: 9, h: 4.625, line: { color: c_tealMain, width: 2 } });
+                slide1.addText("CLOUDS & CINNAMON", { 
+                    x: 1, y: 2.2, w: 8, h: 0.8, 
+                    fontSize: 40, color: c_white, bold: true, align: "center", fontFace: "Helvetica", letterSpacing: 4 
+                });
+                slide1.addText("WHERE CLOUDS MEET CINNAMON DREAMS", { 
+                    x: 1, y: 3.0, w: 8, h: 0.4, 
+                    fontSize: 14, color: c_accentGold, align: "center", fontFace: "Helvetica", letterSpacing: 2 
+                });
+
+                // 2. Team Members
+                let slide2 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide2, "Meet The Team", "The brilliant minds behind this project");
+                let team = ["Krishna Khandelwal", "Aditya Uniyal", "Siya Goel", "Arshit Dimri", "Navya Jain", "Aashita Miglani"];
+                team.forEach((name, i) => {
+                    let col = i % 3;
+                    let row = Math.floor(i / 3);
+                    let xPos = 1.0 + (col * 2.8);
+                    let yPos = 2.2 + (row * 1.5);
+                    
+                    slide2.addShape(pptx.ShapeType.rect, { 
+                        x: xPos, y: yPos, w: 2.4, h: 1.0, 
+                        fill: { color: c_white }, line: { color: c_tealMain, width: 2 } 
+                    });
+                    slide2.addText(name, { 
+                        x: xPos, y: yPos, w: 2.4, h: 1.0, 
+                        fontSize: 14, color: c_textDark, bold: true, align: "center", fontFace: "Helvetica" 
+                    });
+                });
+
+                // 3. Introduction
+                let slide3 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide3, "The Sanctuary", "More than just a café.");
+                slide3.addText([
+                    { text: "Nestled in the misty Doon Valley.", options: { bullet: { type: 'number' } } },
+                    { text: "Aesthetic, cozy interiors paired with Himalayan views.", options: { bullet: { type: 'number' } } },
+                    { text: "Established in 2019 to provide a soul-warming atmosphere.", options: { bullet: { type: 'number' } } }
+                ], { x: 0.5, y: 2.0, w: 8, h: 2.5, fontSize: 18, color: c_textDark, fontFace: "Helvetica", lineSpacing: 40 });
+
+                // 4. Vision & Mission
+                let slide4 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide4, "Vision & Mission", "Our core philosophy");
+                
+                slide4.addShape(pptx.ShapeType.rect, { x: 0.5, y: 2.0, w: 4.2, h: 2.5, fill: { color: c_white }, line: { color: c_bgDark, width: 2 } });
+                slide4.addText("OUR VISION", { x: 0.5, y: 2.2, w: 4.2, h: 0.5, fontSize: 16, color: c_tealMain, bold: true, align: "center", letterSpacing: 2 });
+                slide4.addText("To be the most enchanting destination in Uttarakhand where nature's tranquility meets a warm atmosphere.", 
+                    { x: 0.8, y: 2.8, w: 3.6, h: 1.5, fontSize: 14, color: c_textDark, align: "center", lineSpacing: 20 });
+                
+                slide4.addShape(pptx.ShapeType.rect, { x: 5.3, y: 2.0, w: 4.2, h: 2.5, fill: { color: c_tealMain } });
+                slide4.addText("OUR MISSION", { x: 5.3, y: 2.2, w: 4.2, h: 0.5, fontSize: 16, color: c_white, bold: true, align: "center", letterSpacing: 2 });
+                slide4.addText("To craft moments of joy through a beautiful environment, great coffee, and an ambiance that feels like a warm hug.", 
+                    { x: 5.6, y: 2.8, w: 3.6, h: 1.5, fontSize: 14, color: c_white, align: "center", lineSpacing: 20 });
+
+                // 5. Location
+                let slide5 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide5, "The Location", "Dehradun, Uttarakhand");
+                slide5.addText("Located on the gentle slopes of the Shivalik range, offering:", { x: 0.5, y: 1.8, w: 9, h: 0.5, fontSize: 18, color: c_textDark, bold: true });
+                slide5.addText([
+                    { text: "Breathtaking Himalayan Panoramas", options: { bullet: true } },
+                    { text: "Pine-scented mountain breezes", options: { bullet: true } },
+                    { text: "A quiet escape from city chaos", options: { bullet: true } }
+                ], { x: 0.5, y: 2.5, w: 8, h: 2.0, fontSize: 18, color: c_textDark, lineSpacing: 35 });
+
+                // 6. The Problem
+                let slide6 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide6, "The Modern Problem", "Why another café?");
+                slide6.addText([
+                    { text: "City cafés are often crowded, noisy, and rushed.", options: { bullet: true } },
+                    { text: "Spaces lack 'soul' and fail to provide a true relaxing experience.", options: { bullet: true } }
+                ], { x: 0.5, y: 2.0, w: 8, h: 2.0, fontSize: 18, color: c_textDark, lineSpacing: 35 });
+                slide6.addShape(pptx.ShapeType.rect, { x: 0.5, y: 4.2, w: 9, h: 0.6, fill: { color: c_tealMain } });
+                slide6.addText("THE SOLUTION: A slow-living aesthetic cafe experience.", { x: 0.5, y: 4.2, w: 9, h: 0.6, fontSize: 16, color: c_white, bold: true, align: "center", letterSpacing: 1 });
+
+                // 7. Approach (Simplified, removed individual menu items)
+                let slide7 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide7, "Our Approach", "Quality at the core");
+                slide7.addShape(pptx.ShapeType.rect, { x: 0.5, y: 2.2, w: 4.2, h: 2.0, fill: { color: c_white }, line: { color: c_tealMain, width: 1 } });
+                slide7.addText("FARM TO TABLE", { x: 0.5, y: 2.5, w: 4.2, h: 0.4, fontSize: 16, color: c_tealMain, bold: true, align: "center", letterSpacing: 1 });
+                slide7.addText("Ingredients sourced fresh from Uttarakhand's organic farms.", { x: 0.8, y: 3.0, w: 3.6, h: 1.0, fontSize: 14, color: c_textDark, align: "center" });
+                
+                slide7.addShape(pptx.ShapeType.rect, { x: 5.3, y: 2.2, w: 4.2, h: 2.0, fill: { color: c_white }, line: { color: c_tealMain, width: 1 } });
+                slide7.addText("SPECIALTY BREWS", { x: 5.3, y: 2.5, w: 4.2, h: 0.4, fontSize: 16, color: c_tealMain, bold: true, align: "center", letterSpacing: 1 });
+                slide7.addText("Handpicked coffee beans roasted in-house weekly.", { x: 5.6, y: 3.0, w: 3.6, h: 1.0, fontSize: 14, color: c_textDark, align: "center" });
+
+                // 8. The Experience
+                let slide8 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide8, "Beyond Food", "The Experience");
+                slide8.addText([
+                    { text: "Live Acoustic Sessions: Every weekend featuring local musicians.", options: { bullet: true } },
+                    { text: "Book Nook & Board Games: 200+ books and 50+ games.", options: { bullet: true } },
+                    { text: "Open Garden Seating: 40 seats under pine trees with valley views.", options: { bullet: true } },
+                    { text: "Pet Friendly: Special treats dedicated to furry friends.", options: { bullet: true } }
+                ], { x: 0.5, y: 2.0, w: 9, h: 2.5, fontSize: 18, color: c_textDark, lineSpacing: 35 });
+
+                // 9. Audience
+                let slide9 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide9, "Target Audience", "Who we serve");
+                slide9.addText([
+                    { text: "Locals: Seeking a cozy workspace or weekend hangout.", options: { bullet: true } },
+                    { text: "Tourists: Looking for authentic Himalayan experiences.", options: { bullet: true } },
+                    { text: "Remote Workers: Needing quiet spaces with good Wi-Fi.", options: { bullet: true } }
+                ], { x: 0.5, y: 2.0, w: 9, h: 2.5, fontSize: 18, color: c_textDark, lineSpacing: 35 });
+
+                // 10. Technical Part 1: How We Built It (Simplified)
+                let slide10 = pptx.addSlide();
+                slide10.background = { color: c_bgDark };
+                slide10.addShape(pptx.ShapeType.rect, { x: 0.5, y: 0.5, w: 9, h: 4.625, line: { color: c_accentGold, width: 2 } });
+                slide10.addText("HOW WE BUILT THE WEBSITE", { x: 1, y: 1.0, w: 8, h: 0.8, fontSize: 28, color: c_accentGold, bold: true, align: "center", letterSpacing: 2 });
+                slide10.addText("We built this using the fundamental building blocks of the internet:", { x: 1, y: 1.8, w: 8, h: 0.6, fontSize: 16, color: c_white, align: "center" });
+                
+                slide10.addShape(pptx.ShapeType.rect, { x: 1.5, y: 2.6, w: 7, h: 0.6, fill: { color: c_tealMain } });
+                slide10.addText("1. HTML (The Structure): This forms the skeleton of our website, holding all the text and images.", { x: 1.7, y: 2.6, w: 6.6, h: 0.6, fontSize: 14, color: c_white });
+                
+                slide10.addShape(pptx.ShapeType.rect, { x: 1.5, y: 3.4, w: 7, h: 0.6, fill: { color: c_tealMain } });
+                slide10.addText("2. CSS (The Design): This is the paint and styling. It gives the website our beautiful colors and layout.", { x: 1.7, y: 3.4, w: 6.6, h: 0.6, fontSize: 14, color: c_white });
+                
+                slide10.addShape(pptx.ShapeType.rect, { x: 1.5, y: 4.2, w: 7, h: 0.6, fill: { color: c_tealMain } });
+                slide10.addText("3. JavaScript (The Brains): This makes the website interactive, like adding items to a cart.", { x: 1.7, y: 4.2, w: 6.6, h: 0.6, fontSize: 14, color: c_white });
+
+                // 11. Technical Part 2: Cool Features (Simplified)
+                let slide11 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide11, "Cool Website Features", "What makes it special, explained simply");
+                slide11.addText([
+                    { text: "Smooth Scrolling Animations", options: { bold: true } },
+                    { text: "\nAs you scroll down the page, pictures and text gently fade in. This makes browsing feel elegant and modern.\n\n" },
+                    { text: "Smart Ordering System", options: { bold: true } },
+                    { text: "\nYou can click '+' on any item to add it to your cart. A small notification pops up automatically without reloading the page.\n\n" },
+                    { text: "Mobile Friendly Design", options: { bold: true } },
+                    { text: "\nWhether you view the website on a large laptop or a small smartphone, it automatically resizes itself to look perfect." }
+                ], { x: 0.5, y: 1.8, w: 9, h: 3.2, fontSize: 14, color: c_textDark });
+
+                // 12. Testimonials
+                let slide12 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide12, "Guest Love", "What people are saying");
+                slide12.addShape(pptx.ShapeType.rect, { x: 0.5, y: 2.0, w: 9, h: 1.2, fill: { color: c_white }, line: { color: c_tealMain, width: 2 } });
+                slide12.addText('"The Himalayan Saffron Latte changed my life. I came for a weekend and stayed a week just for this cafe." - Priya M.', { x: 0.8, y: 2.0, w: 8.4, h: 1.2, fontSize: 14, color: c_textDark, italic: true });
+                slide12.addShape(pptx.ShapeType.rect, { x: 0.5, y: 3.6, w: 9, h: 1.2, fill: { color: c_white }, line: { color: c_tealMain, width: 2 } });
+                slide12.addText('"Brought my dog here and she got her own menu! This place has a soul." - Sneha R.', { x: 0.8, y: 3.6, w: 8.4, h: 1.2, fontSize: 14, color: c_textDark, italic: true });
+
+                // 13. Milestones
+                let slide13 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide13, "Key Milestones", "Business Impact");
+                let stats = [
+                    { v: "50k+", l: "HAPPY GUESTS" },
+                    { v: "4.9 ★", l: "GOOGLE RATING" },
+                    { v: "WINNER", l: "BEST CAFE 2024" }
+                ];
+                stats.forEach((stat, i) => {
+                    let xPos = 0.5 + i * 3.1;
+                    slide13.addShape(pptx.ShapeType.rect, { x: xPos, y: 2.5, w: 2.8, h: 1.5, fill: { color: c_tealMain } });
+                    slide13.addText(stat.v, { x: xPos, y: 2.7, w: 2.8, h: 0.6, fontSize: 32, color: c_white, bold: true, align: "center" });
+                    slide13.addText(stat.l, { x: xPos, y: 3.4, w: 2.8, h: 0.4, fontSize: 12, color: c_accentGold, align: "center", letterSpacing: 2 });
+                });
+
+                // 14. Roadmap
+                let slide14 = pptx.addSlide({ masterName: "MASTER_SLIDE" });
+                addTitle(slide14, "Future Roadmap", "What's Next");
+                slide14.addText([
+                    { text: "Launch of online table reservation system.", options: { bullet: true } },
+                    { text: "Introducing 'Cinnamon Club' digital loyalty program.", options: { bullet: true } },
+                    { text: "Sustainable packaging 100% rollout by 2026.", options: { bullet: true } }
+                ], { x: 0.5, y: 2.0, w: 9, h: 2.5, fontSize: 18, color: c_textDark, lineSpacing: 35 });
+
+                // 15. Thank You
+                let slide15 = pptx.addSlide();
+                slide15.background = { color: c_bgDark };
+                slide15.addShape(pptx.ShapeType.rect, { x: 0, y: 2.0, w: 10, h: 1.6, fill: { color: c_tealMain } });
+                slide15.addText("THANK YOU", { x: 0, y: 2.0, w: 10, h: 1.6, fontSize: 44, color: c_white, bold: true, align: "center", letterSpacing: 6 });
+                slide15.addText("Come & Feel the Cloud Magic", { x: 0, y: 3.8, w: 10, h: 0.5, fontSize: 16, color: c_accentGold, align: "center", italic: true });
+                slide15.addText("hello@cloudsandcinnamon.in", { x: 0, y: 4.8, w: 10, h: 0.5, fontSize: 12, color: c_white, align: "center" });
+
+                // Generate File
+                pptx.writeFile({ fileName: "Clouds_and_Cinnamon_Teal.pptx" }).then(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('status').innerText = "Teal Presentation Ready!";
+                    document.getElementById('status').style.color = "#102C3A";
+                    document.getElementById('retryBtn').style.display = 'block';
+                }).catch(err => {
+                    console.error(err);
+                });
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        window.onload = function() {
+            setTimeout(generatePPTX, 800);
+        };
+    </script>
+</body>
+</html>

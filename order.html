@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order &amp; Checkout — Clouds &amp; Cinnamon | Dehradun Café</title>
+  <meta name="description" content="Order food online from Clouds & Cinnamon, Dehradun. Affordable, fresh café eats with quick pickup or local delivery." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 36px;
+      padding: 48px 0 80px;
+      align-items: start;
+    }
+
+    /* FORM STYLES */
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(44,26,14,0.06);
+      margin-bottom: 24px;
+    }
+    .form-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-group label {
+      font-size: 13px; font-weight: 600; color: var(--text-mid);
+    }
+    .form-control {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid rgba(44,26,14,0.12);
+      border-radius: var(--radius-md);
+      font-family: 'Outfit', sans-serif; font-size: 14.5px;
+      color: var(--text-dark); background: var(--cream);
+      transition: var(--transition); outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(212,168,67,0.15);
+    }
+
+    /* ORDER TYPE TOGGLE */
+    .order-type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .order-type-btn {
+      padding: 14px; border: 2px solid rgba(44,26,14,0.12);
+      border-radius: var(--radius-md); background: var(--cream);
+      cursor: pointer; transition: var(--transition); text-align: center;
+      font-family: 'Outfit', sans-serif;
+    }
+    .order-type-btn.selected {
+      border-color: var(--gold);
+      background: rgba(212,168,67,0.1);
+      box-shadow: 0 0 0 3px rgba(212,168,67,0.12);
+    }
+    .order-type-btn .type-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+    .order-type-btn .type-label { font-size: 15px; font-weight: 700; color: var(--text-dark); display: block; }
+    .order-type-btn .type-sub { font-size: 12px; color: var(--text-light); display: block; margin-top: 2px; }
+
+    /* PAYMENT METHOD SELECTION */
+    .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .pay-btn {
+      padding: 12px 8px; border: 2px solid rgba(44,26,14,0.12);
+      border-radius: var(--radius-md); background: var(--cream);
+      cursor: pointer; transition: var(--transition); text-align: center;
+      font-family: 'Outfit', sans-serif;
+    }
+    .pay-btn.selected {
+      border-color: var(--gold);
+      background: rgba(212,168,67,0.1);
+      box-shadow: 0 0 0 3px rgba(212,168,67,0.12);
+    }
+    .pay-btn .pay-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+    .pay-btn .pay-label { font-size: 12.5px; font-weight: 700; color: var(--text-dark); }
+    .pay-note {
+      font-size: 12.5px; color: var(--text-light); margin-top: 10px;
+      background: rgba(212,168,67,0.08); padding: 8px 12px; border-radius: var(--radius-sm);
+    }
+
+    /* RIGHT SIDE CART */
+    .cart-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      border: 1px solid rgba(44,26,14,0.08);
+      position: sticky; top: 96px;
+    }
+    .cart-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid));
+      color: var(--white);
+    }
+    .cart-header-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+    .cart-header-sub { font-size: 12.5px; opacity: 0.75; margin-top: 3px; }
+
+    /* CART TABLE */
+    .cart-table-wrap { padding: 16px 20px; max-height: 340px; overflow-y: auto; }
+    .cart-table {
+      width: 100%; border-collapse: collapse; font-size: 13.5px;
+    }
+    .cart-table th {
+      text-align: left; padding: 8px 4px;
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--text-light); border-bottom: 1.5px solid rgba(44,26,14,0.08);
+    }
+    .cart-table th.num, .cart-table td.num { text-align: right; }
+    .cart-table th.center, .cart-table td.center { text-align: center; }
+    .cart-table td {
+      padding: 10px 4px; border-bottom: 1px solid rgba(44,26,14,0.05);
+      color: var(--text-dark); vertical-align: middle;
+    }
+    .qty-cell { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1.5px solid var(--brown-warm); background: transparent;
+      color: var(--brown-warm); font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: var(--transition); line-height: 1; padding: 0;
+    }
+    .qty-btn:hover { background: var(--brown-warm); color: var(--white); }
+    .qty-num { font-size: 13.5px; font-weight: 700; min-width: 16px; text-align: center; }
+    .remove-btn {
+      background: none; border: none; cursor: pointer;
+      color: #b41e1e; font-size: 14px; padding: 2px 4px; opacity: 0.6;
+      transition: var(--transition);
+    }
+    .remove-btn:hover { opacity: 1; transform: scale(1.15); }
+
+    /* SUMMARY TOTALS */
+    .cart-summary {
+      padding: 16px 20px;
+      background: var(--cream);
+      border-top: 1px solid rgba(44,26,14,0.08);
+    }
+    .summary-row {
+      display: flex; justify-content: space-between;
+      padding: 4px 0; font-size: 13.5px; color: var(--text-mid);
+    }
+    .summary-row.total {
+      font-size: 17px; font-weight: 700; color: var(--text-dark);
+      border-top: 1.5px solid rgba(44,26,14,0.15);
+      padding-top: 12px; margin-top: 8px;
+    }
+    .summary-row.total .amt {
+      color: var(--brown-warm); font-family: 'Playfair Display', serif; font-size: 20px;
+    }
+
+    /* PROMO BOX */
+    .promo-wrap { padding: 12px 20px 16px; background: var(--cream); }
+    .promo-box { display: flex; gap: 8px; }
+    .promo-box input {
+      flex: 1; padding: 9px 12px; font-size: 13px;
+      border: 1.5px solid rgba(44,26,14,0.12); border-radius: var(--radius-sm);
+      background: var(--white); text-transform: uppercase;
+    }
+    .promo-btn {
+      padding: 9px 16px; background: var(--brown-mid); color: var(--white);
+      border: none; border-radius: var(--radius-sm); font-size: 13px;
+      font-weight: 600; cursor: pointer; transition: var(--transition);
+    }
+    .promo-btn:hover { background: var(--brown-warm); }
+    .promo-msg { font-size: 12px; margin-top: 6px; }
+
+    /* CHECKOUT BTN */
+    .place-order-btn {
+      width: calc(100% - 40px);
+      margin: 16px 20px 20px;
+      font-size: 15px; padding: 14px;
+      text-align: center; justify-content: center;
+      display: flex;
+    }
+
+    /* QUICK ADD */
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .quick-btn {
+      background: var(--cream); border: 1.5px solid rgba(44,26,14,0.08);
+      border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;
+      cursor: pointer; transition: var(--transition);
+    }
+    .quick-btn:hover { border-color: var(--gold); background: #fff; transform: translateY(-2px); }
+    .quick-btn .q-name { font-size: 12.5px; font-weight: 600; color: var(--text-dark); display: block; }
+    .quick-btn .q-price { font-size: 12px; color: var(--brown-warm); font-weight: 700; margin-top: 2px; display: block; }
+
+    @media (max-width: 900px) {
+      .order-layout { grid-template-columns: 1fr; }
+      .cart-box { position: static; }
+      .form-row { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">☁️</div>
+      <div class="brand-text">
+        <span class="brand-name">Clouds &amp; Cinnamon</span>
+        <span class="brand-sub">Dehradun · Est. 2019</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html" class="active">Order <span class="nav-cart-badge">0</span></a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html#reserve" class="nav-reserve">Reserve a Table</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div style="margin-top:72px; background: linear-gradient(135deg, var(--brown-deep) 0%, var(--brown-mid) 100%); padding: 40px 0; text-align: center;">
+    <span style="font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color: var(--gold-light); display:block; margin-bottom:8px;">🛍️ Fast &amp; Affordable</span>
+    <h1 style="font-family:'Playfair Display',serif; font-size:clamp(30px,5vw,50px); color:var(--white); margin-bottom:6px;">Café <em style="color:var(--gold-light); font-style:italic;">Order &amp; Checkout</em></h1>
+    <p style="color:rgba(255,255,255,0.75); font-size:15px;">Affordable student-friendly café bites in Dehradun</p>
+  </div>
+
+  <div class="container">
+    <!-- ORDER & CHECKOUT SECTION -->
+    <div class="order-layout" id="orderLayout">
+
+      <!-- LEFT SIDE: CUSTOMER & DELIVERY DETAILS -->
+      <div class="order-form-wrap">
+
+        <!-- ORDER TYPE (PICKUP / DELIVERY) -->
+        <div class="form-card">
+          <div class="form-card-title">🛵 1. Select Order Type</div>
+          <div class="order-type-toggle">
+            <div class="order-type-btn selected" id="typePickup" onclick="selectOrderType('pickup')">
+              <span class="type-icon">🏪</span>
+              <span class="type-label">Café Pickup</span>
+              <span class="type-sub">Ready in 15–20 mins · ₹0 Delivery</span>
+            </div>
+            <div class="order-type-btn" id="typeDelivery" onclick="selectOrderType('delivery')">
+              <span class="type-icon">🏠</span>
+              <span class="type-label">Local Delivery</span>
+              <span class="type-sub">Within Dehradun · ₹30 Charge</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER DETAILS -->
+        <div class="form-card">
+          <div class="form-card-title">👤 2. Customer Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custName">Your Name *</label>
+              <input type="text" id="custName" class="form-control" placeholder="e.g. Rahul Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Phone Number *</label>
+              <input type="tel" id="custPhone" class="form-control" placeholder="10-digit mobile number" maxlength="10" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- DELIVERY ADDRESS (Shown only for delivery) -->
+        <div class="form-card" id="addressCard" style="display: none;">
+          <div class="form-card-title">📍 3. Delivery Address (Dehradun)</div>
+          <div class="form-group">
+            <label for="custAddress">Full Address / Hostel / PG *</label>
+            <input type="text" id="custAddress" class="form-control" placeholder="e.g. Room 204, Green PG, Near Rajpur Road" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custArea">Area</label>
+              <select id="custArea" class="form-control">
+                <option value="Rajpur Road">Rajpur Road</option>
+                <option value="Dalanwala">Dalanwala</option>
+                <option value="Paltan Bazaar">Paltan Bazaar</option>
+                <option value="Prem Nagar">Prem Nagar</option>
+                <option value="Ballupur">Ballupur</option>
+                <option value="Race Course">Race Course</option>
+                <option value="Sahastradhara Road">Sahastradhara Road</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="custLandmark">Landmark (Optional)</label>
+              <input type="text" id="custLandmark" class="form-control" placeholder="e.g. Opposite Central Bank" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="form-card">
+          <div class="form-card-title">💳 4. Payment Method</div>
+          <div class="payment-methods">
+            <div class="pay-btn selected" id="payUpi" onclick="selectPayment('upi')">
+              <span class="pay-icon">📱</span>
+              <span class="pay-label">UPI</span>
+            </div>
+            <div class="pay-btn" id="payCash" onclick="selectPayment('cash')">
+              <span class="pay-icon">💵</span>
+              <span class="pay-label">Cash</span>
+            </div>
+            <div class="pay-btn" id="payCard" onclick="selectPayment('card')">
+              <span class="pay-icon">💳</span>
+              <span class="pay-label">Card</span>
+            </div>
+          </div>
+          <div class="pay-note" id="payNote">
+            📱 <strong>UPI selected:</strong> Pay easily via GPay, PhonePe, or Paytm QR code on delivery or at the café counter.
+          </div>
+        </div>
+
+        <!-- SPECIAL INSTRUCTIONS -->
+        <div class="form-card">
+          <div class="form-card-title">📝 5. Special Instructions</div>
+          <div class="form-group">
+            <label for="custInstructions">Cooking / Packing preferences (Optional)</label>
+            <input type="text" id="custInstructions" class="form-control" placeholder="e.g. Extra spicy Maggi, less sugar in chai, extra tissues..." />
+          </div>
+        </div>
+
+        <!-- QUICK ADD ITEMS -->
+        <div class="form-card">
+          <div class="form-card-title">⚡ Quick Add Student Favourites</div>
+          <p style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Tap to add directly to your order:</p>
+          <div class="quick-grid">
+            <div class="quick-btn" onclick="quickAddItem('regular-chai')">
+              <span class="q-name">Regular Chai</span>
+              <span class="q-price">₹30</span>
+            </div>
+            <div class="quick-btn" onclick="quickAddItem('masala-chai')">
+              <span class="q-name">Masala Chai</span>
+              <span class="q-price">₹40</span>
+            </div>
+            <div class="quick-btn" onclick="quickAddItem('veg-maggi')">
+              <span class="q-name">Veg Maggi</span>
+              <span class="q-price">₹60</span>
+            </div>
+            <div class="quick-btn" onclick="quickAddItem('cheese-maggi')">
+              <span class="q-name">Cheese Maggi</span>
+              <span class="q-price">₹80</span>
+            </div>
+            <div class="quick-btn" onclick="quickAddItem('veg-grilled-sandwich')">
+              <span class="q-name">Grilled Sandwich</span>
+              <span class="q-price">₹90</span>
+            </div>
+            <div class="quick-btn" onclick="quickAddItem('cold-coffee')">
+              <span class="q-name">Cold Coffee</span>
+              <span class="q-price">₹100</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE: CART TABLE & BILL SUMMARY -->
+      <div>
+        <div class="cart-box">
+          <div class="cart-header">
+            <div class="cart-header-title">🛒 Order Summary</div>
+            <div class="cart-header-sub" id="cartSubtitle">Items in your cart</div>
+          </div>
+
+          <!-- CART TABLE -->
+          <div class="cart-table-wrap">
+            <div id="cartEmptyState" style="text-align:center; padding: 36px 12px; color: var(--text-light);">
+              <span style="font-size: 40px; display:block; margin-bottom:8px;">🛒</span>
+              <p style="font-size: 14.5px; margin-bottom: 12px;">Your cart is currently empty.</p>
+              <a href="menu.html" class="btn btn-outline" style="font-size:13px; padding: 8px 18px;">Browse Menu</a>
+            </div>
+
+            <table class="cart-table" id="cartTable" style="display:none;">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="center">Qty</th>
+                  <th class="num">Rate</th>
+                  <th class="num">Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cartTableBody">
+                <!-- Injected via renderCartTable() -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- PROMO CODE -->
+          <div class="promo-wrap" id="promoWrap" style="display:none;">
+            <div class="promo-box">
+              <input type="text" id="promoInput" placeholder="PROMO CODE (e.g. STUDENT10)" />
+              <button class="promo-btn" onclick="applyPromo()">Apply</button>
+            </div>
+            <div class="promo-msg" id="promoMsg"></div>
+          </div>
+
+          <!-- TOTALS BREAKDOWN -->
+          <div class="cart-summary" id="cartSummary" style="display:none;">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="sumSubtotal">₹0</span>
+            </div>
+            <div class="summary-row" id="discountRow" style="display:none; color: var(--green-forest);">
+              <span>Discount</span>
+              <span id="sumDiscount">-₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Charge</span>
+              <span id="sumDelivery">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (5%)</span>
+              <span id="sumGst">₹0</span>
+            </div>
+            <div class="summary-row total">
+              <span>Grand Total</span>
+              <span class="amt" id="sumGrandTotal">₹0</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary place-order-btn" id="placeOrderBtn" onclick="processOrder()" style="display:none;">
+            Place Order →
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PROPER CAFÉ BILL / RECEIPT (GENERATED ON PLACE ORDER) -->
+    <div class="receipt-wrapper" id="receiptWrapper">
+      <div class="receipt-card" id="printableBill">
+        <!-- HEADER -->
+        <div class="receipt-header">
+          <div class="receipt-brand">CLOUDS &amp; CINNAMON</div>
+          <div class="receipt-sub">42 Rajpur Road, Dehradun, Uttarakhand</div>
+          <div class="receipt-sub">Phone: +91 98765 43210</div>
+        </div>
+
+        <!-- META -->
+        <div class="receipt-meta">
+          <div class="receipt-meta-item"><strong>Order ID:</strong> <span id="billOrderId">CC-1001</span></div>
+          <div class="receipt-meta-item"><strong>Date:</strong> <span id="billDateTime">26 Nov 2026, 07:00 PM</span></div>
+          <div class="receipt-meta-item"><strong>Customer:</strong> <span id="billCustomer">Rahul</span></div>
+          <div class="receipt-meta-item"><strong>Phone:</strong> <span id="billPhone">9876543210</span></div>
+          <div class="receipt-meta-item"><strong>Order Type:</strong> <span id="billOrderType">Pickup</span></div>
+          <div class="receipt-meta-item"><strong>Payment:</strong> <span id="billPayment">UPI</span></div>
+        </div>
+
+        <!-- ITEMS TABLE -->
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="num">Qty</th>
+              <th class="num">Rate</th>
+              <th class="num">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="billItemsBody">
+            <!-- Populated on order placement -->
+          </tbody>
+        </table>
+
+        <!-- TOTALS -->
+        <div class="receipt-calc">
+          <div class="receipt-calc-row">
+            <span>Subtotal</span>
+            <span id="billSubtotal">₹0</span>
+          </div>
+          <div class="receipt-calc-row" id="billDiscountRow" style="display:none;">
+            <span>Discount</span>
+            <span id="billDiscount">-₹0</span>
+          </div>
+          <div class="receipt-calc-row">
+            <span>Delivery</span>
+            <span id="billDelivery">₹0</span>
+          </div>
+          <div class="receipt-calc-row">
+            <span>GST (5%)</span>
+            <span id="billGst">₹0</span>
+          </div>
+          <div class="receipt-calc-row grand-total">
+            <span>GRAND TOTAL</span>
+            <span id="billGrandTotal">₹0</span>
+          </div>
+        </div>
+
+        <!-- FOOTER MESSAGE -->
+        <div class="receipt-footer-msg">
+          Thank you for visiting Clouds &amp; Cinnamon! ☁️<br/>
+          Have a wonderful day in the valley!
+        </div>
+
+        <!-- ACTIONS (Hidden during print) -->
+        <div class="receipt-actions">
+          <button class="btn btn-primary" onclick="window.print()" style="padding: 10px 24px; font-size: 13.5px;">
+            🖨️ Print Bill
+          </button>
+          <a href="index.html" class="btn btn-outline" style="padding: 10px 24px; font-size: 13.5px;">
+            🏠 Back to Home
+          </a>
+          <a href="menu.html" class="btn btn-white" style="padding: 10px 24px; font-size: 13.5px; border: 1.5px solid rgba(44,26,14,0.15);">
+            🍽️ Order More
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><span>🛒</span><span id="toastMsg"></span></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand" style="margin-bottom:0;">
+            <div class="brand-icon">☁️</div>
+            <div class="brand-text">
+              <span class="brand-name">Clouds &amp; Cinnamon</span>
+              <span class="brand-sub">Dehradun · Est. 2019</span>
+            </div>
+          </a>
+          <p class="footer-desc">Your peaceful, student-friendly corner in Dehradun.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Our Menu</a></li>
+            <li><a href="order.html">Order Online</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Café Address</h4>
+          <p style="font-size:14px; color:rgba(255,255,255,0.65); line-height:1.7;">
+            42 Rajpur Road, Dehradun<br/>
+            Uttarakhand 248001
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <p style="font-size:14px; color:rgba(255,255,255,0.65); line-height:1.7;">
+            Call: +91 98765 43210<br/>
+            Open daily 8 AM – 10 PM
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Clouds &amp; Cinnamon.</span>
+        <span>Made with ☁️ &amp; ❤️ in Dehradun</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="menu-data.js"></script>
+  <script>
+    let selectedOrderType = 'pickup'; // 'pickup' or 'delivery'
+    let selectedPaymentMethod = 'upi'; // 'upi', 'cash', or 'card'
+    let promoDiscountPercent = 0;
+
+    function selectOrderType(type) {
+      selectedOrderType = type;
+      document.getElementById('typePickup').classList.toggle('selected', type === 'pickup');
+      document.getElementById('typeDelivery').classList.toggle('selected', type === 'delivery');
+      document.getElementById('addressCard').style.display = type === 'delivery' ? 'block' : 'none';
+      renderCartTable();
+    }
+
+    function selectPayment(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('selected'));
+      const activeBtn = document.getElementById(method === 'upi' ? 'payUpi' : method === 'cash' ? 'payCash' : 'payCard');
+      if (activeBtn) activeBtn.classList.add('selected');
+
+      const note = document.getElementById('payNote');
+      if (method === 'upi') {
+        note.innerHTML = '📱 <strong>UPI selected:</strong> Pay easily via GPay, PhonePe, or Paytm QR code on delivery or at the café counter.';
+      } else if (method === 'cash') {
+        note.innerHTML = '💵 <strong>Cash selected:</strong> Pay cash upon picking up your order or to the delivery rider.';
+      } else {
+        note.innerHTML = '💳 <strong>Card selected:</strong> Debit / credit cards accepted via portable POS terminal.';
+      }
+    }
+
+    function quickAddItem(itemId) {
+      addToCart(itemId);
+      renderCartTable();
+    }
+
+    function renderCartTable() {
+      const cart = getCart();
+      const emptyState = document.getElementById('cartEmptyState');
+      const table = document.getElementById('cartTable');
+      const promoWrap = document.getElementById('promoWrap');
+      const summary = document.getElementById('cartSummary');
+      const placeBtn = document.getElementById('placeOrderBtn');
+      const tbody = document.getElementById('cartTableBody');
+
+      if (cart.length === 0) {
+        emptyState.style.display = 'block';
+        table.style.display = 'none';
+        promoWrap.style.display = 'none';
+        summary.style.display = 'none';
+        placeBtn.style.display = 'none';
+        document.getElementById('cartSubtitle').textContent = 'Cart is empty';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      table.style.display = 'table';
+      promoWrap.style.display = 'block';
+      summary.style.display = 'block';
+      placeBtn.style.display = 'flex';
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartSubtitle').textContent = `${totalItems} item${totalItems > 1 ? 's' : ''} in cart`;
+
+      tbody.innerHTML = cart.map((item, index) => `
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td class="center">
+            <span class="qty-cell">
+              <button class="qty-btn" onclick="onQtyChange(${index}, -1)" title="Decrease">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="onQtyChange(${index}, 1)" title="Increase">+</button>
+            </span>
+          </td>
+          <td class="num">₹${item.price}</td>
+          <td class="num"><strong>₹${item.price * item.qty}</strong></td>
+          <td class="center">
+            <button class="remove-btn" onclick="onRemoveItem(${index})" title="Remove item">✕</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Totals calculation
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discount = Math.round(subtotal * (promoDiscountPercent / 100));
+      const deliveryCharge = selectedOrderType === 'delivery' ? 30 : 0;
+      const gst = Math.round((subtotal - discount) * 0.05);
+      const grandTotal = subtotal - discount + deliveryCharge + gst;
+
+      document.getElementById('sumSubtotal').textContent = `₹${subtotal}`;
+      document.getElementById('sumDelivery').textContent = deliveryCharge === 0 ? '₹0 (Free)' : `₹${deliveryCharge}`;
+      document.getElementById('sumGst').textContent = `₹${gst}`;
+      document.getElementById('sumGrandTotal').textContent = `₹${grandTotal}`;
+
+      const discountRow = document.getElementById('discountRow');
+      if (discount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('sumDiscount').textContent = `-₹${discount} (${promoDiscountPercent}% off)`;
+      } else {
+        discountRow.style.display = 'none';
+      }
+    }
+
+    function onQtyChange(index, delta) {
+      changeCartQty(index, delta);
+      renderCartTable();
+    }
+
+    function onRemoveItem(index) {
+      removeCartItem(index);
+      renderCartTable();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const msg = document.getElementById('promoMsg');
+
+      if (code === 'STUDENT10' || code === 'DOON10') {
+        promoDiscountPercent = 10;
+        msg.textContent = '✅ 10% student discount applied!';
+        msg.style.color = 'var(--green-forest)';
+      } else if (code === 'WELCOME20') {
+        promoDiscountPercent = 20;
+        msg.textContent = '✅ 20% welcome discount applied!';
+        msg.style.color = 'var(--green-forest)';
+      } else {
+        promoDiscountPercent = 0;
+        msg.textContent = '❌ Invalid code. Try STUDENT10';
+        msg.style.color = '#b41e1e';
+      }
+      renderCartTable();
+    }
+
+    function processOrder() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty! Please add some delicious items from the menu.');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+
+      if (!name) {
+        alert('Please enter your name.');
+        document.getElementById('custName').focus();
+        return;
+      }
+      if (!phone || phone.length < 10) {
+        alert('Please enter a valid 10-digit phone number.');
+        document.getElementById('custPhone').focus();
+        return;
+      }
+
+      let address = 'Doon Café Pickup';
+      if (selectedOrderType === 'delivery') {
+        const addrInput = document.getElementById('custAddress').value.trim();
+        const area = document.getElementById('custArea').value;
+        if (!addrInput) {
+          alert('Please enter your delivery address.');
+          document.getElementById('custAddress').focus();
+          return;
+        }
+        address = `${addrInput}, ${area}`;
+      }
+
+      // Calculate bill values BEFORE clearing the cart
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discount = Math.round(subtotal * (promoDiscountPercent / 100));
+      const deliveryCharge = selectedOrderType === 'delivery' ? 30 : 0;
+      const gst = Math.round((subtotal - discount) * 0.05);
+      const grandTotal = subtotal - discount + deliveryCharge + gst;
+
+      // Format Date & Time
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+      const orderId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+      // Populate Bill
+      document.getElementById('billOrderId').textContent = orderId;
+      document.getElementById('billDateTime').textContent = `${dateStr}, ${timeStr}`;
+      document.getElementById('billCustomer').textContent = name;
+      document.getElementById('billPhone').textContent = phone;
+      document.getElementById('billOrderType').textContent = selectedOrderType === 'delivery' ? `Delivery (${address})` : 'Café Pickup';
+      document.getElementById('billPayment').textContent = selectedPaymentMethod.toUpperCase();
+
+      const billBody = document.getElementById('billItemsBody');
+      billBody.innerHTML = cart.map(item => `
+        <tr>
+          <td>${item.name}</td>
+          <td class="num">${item.qty}</td>
+          <td class="num">₹${item.price}</td>
+          <td class="num">₹${item.price * item.qty}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('billSubtotal').textContent = `₹${subtotal}`;
+      const billDiscRow = document.getElementById('billDiscountRow');
+      if (discount > 0) {
+        billDiscRow.style.display = 'flex';
+        document.getElementById('billDiscount').textContent = `-₹${discount}`;
+      } else {
+        billDiscRow.style.display = 'none';
+      }
+      document.getElementById('billDelivery').textContent = deliveryCharge === 0 ? '₹0' : `₹${deliveryCharge}`;
+      document.getElementById('billGst').textContent = `₹${gst}`;
+      document.getElementById('billGrandTotal').textContent = `₹${grandTotal}`;
+
+      // Show receipt view and hide order layout
+      document.getElementById('orderLayout').style.display = 'none';
+      const receiptWrapper = document.getElementById('receiptWrapper');
+      receiptWrapper.classList.add('active');
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+
+      // Clear cart from localStorage AFTER generating bill
+      clearCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartTable();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

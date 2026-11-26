@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Clouds &amp; Cinnamon | Dehradun Café</title>
+  <meta name="description" content="Affordable and comforting café menu at Clouds & Cinnamon, Dehradun. Chai, cold coffee, Maggi, sandwiches, pasta and desserts." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { padding-top: 0; }
+    .menu-hero {
+      position: relative; height: 340px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .menu-hero-bg {
+      position: absolute; inset: 0;
+      background: url('cafe_food_spread.jpg') center/cover no-repeat;
+      filter: brightness(0.42);
+    }
+    .menu-hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+    .menu-hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 5.5vw, 64px); color: var(--white); margin-bottom: 10px; }
+    .menu-hero-content p { font-size: 16px; color: rgba(255,255,255,0.8); max-width: 540px; margin: 0 auto; }
+
+    /* FILTER TABS */
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid rgba(44,26,14,0.08);
+      position: sticky; top: 72px; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .filter-tabs {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 14px 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .filter-tabs::-webkit-scrollbar { height: 0; }
+    .tab-btn {
+      padding: 9px 20px; border: 1.5px solid rgba(44,26,14,0.12);
+      border-radius: 40px; font-family: 'Outfit', sans-serif;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: var(--transition);
+      background: var(--cream); color: var(--text-mid);
+    }
+    .tab-btn:hover { border-color: var(--brown-warm); color: var(--brown-warm); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--brown-warm));
+      color: var(--white); border-color: transparent;
+      box-shadow: 0 4px 14px rgba(212,168,67,0.3);
+    }
+
+    /* CATEGORY HEADER */
+    .cat-section { margin-top: 48px; margin-bottom: 24px; }
+    .cat-title-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-bottom: 2px solid rgba(44,26,14,0.08);
+      padding-bottom: 10px; margin-bottom: 20px;
+    }
+    .cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--text-dark);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cat-count {
+      font-size: 13px; color: var(--text-light); font-weight: 500;
+    }
+
+    /* CART FLOAT */
+    .cart-float {
+      position: fixed; bottom: 28px; right: 28px;
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid));
+      color: var(--white); border-radius: var(--radius-xl);
+      padding: 13px 22px; display: none; align-items: center; gap: 12px;
+      box-shadow: var(--shadow-lg); cursor: pointer; z-index: 500;
+      font-size: 14.5px; font-weight: 600; text-decoration: none;
+      transition: var(--transition); border: 1px solid rgba(212,168,67,0.35);
+    }
+    .cart-float:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(44,26,14,0.3); }
+    .cart-float.visible { display: flex; }
+    .cart-float .cart-count {
+      background: var(--gold); color: var(--white);
+      border-radius: 50%; width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .cart-float .cart-total { color: var(--gold-light); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">☁️</div>
+      <div class="brand-text">
+        <span class="brand-name">Clouds &amp; Cinnamon</span>
+        <span class="brand-sub">Dehradun · Est. 2019</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="order.html">Order <span class="nav-cart-badge">0</span></a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html#reserve" class="nav-reserve">Reserve a Table</a></li>
+    </ul>
+  </nav>
+
+  <!-- MENU HERO -->
+  <div class="menu-hero" style="margin-top:72px;">
+    <div class="menu-hero-bg"></div>
+    <div class="menu-hero-content">
+      <span style="font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color: var(--gold-light); display:block; margin-bottom:10px;">☕ Cozy &amp; Affordable</span>
+      <h1>Our Café <em style="font-style:italic; color:var(--gold-light);">Menu</em></h1>
+      <p>Simple, honest Indian café food cooked fresh — affordable everyday prices for students and valley locals.</p>
+    </div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-bar">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" onclick="filterCategory('all', this)">🍴 All Items</button>
+      <button class="tab-btn" onclick="filterCategory('chai', this)">☕ Chai &amp; Hot Drinks</button>
+      <button class="tab-btn" onclick="filterCategory('cold', this)">🥤 Cold Drinks</button>
+      <button class="tab-btn" onclick="filterCategory('quick', this)">🍟 Quick Bites</button>
+      <button class="tab-btn" onclick="filterCategory('sandwiches', this)">🥪 Sandwiches &amp; Burgers</button>
+      <button class="tab-btn" onclick="filterCategory('mains', this)">🍝 Main Snacks</button>
+      <button class="tab-btn" onclick="filterCategory('desserts', this)">🍰 Desserts</button>
+    </div>
+  </div>
+
+  <!-- MENU CONTAINER -->
+  <div class="container" style="padding-bottom: 90px;" id="menuContainer">
+    <!-- Populated by JavaScript from menu-data.js -->
+  </div>
+
+  <!-- FLOATING CART BUTTON -->
+  <a href="order.html" class="cart-float" id="cartFloat">
+    <span class="cart-count">0</span>
+    <span>View Cart</span>
+    <span class="cart-total">₹0</span>
+    <span>→</span>
+  </a>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><span>🛒</span><span id="toastMsg"></span></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand" style="margin-bottom:0;">
+            <div class="brand-icon">☁️</div>
+            <div class="brand-text">
+              <span class="brand-name">Clouds &amp; Cinnamon</span>
+              <span class="brand-sub">Dehradun · Est. 2019</span>
+            </div>
+          </a>
+          <p class="footer-desc">Your peaceful, student-friendly corner in Dehradun. Serving comfort food, mountain breeze, and good company.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn">📸</a>
+            <a href="#" class="social-btn">📘</a>
+            <a href="#" class="social-btn">🐦</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Our Menu</a></li>
+            <li><a href="order.html">Order Online</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Café Hours</h4>
+          <p style="font-size:14px; color:rgba(255,255,255,0.65); line-height:1.8;">
+            Monday – Friday: 8:00 AM – 10:00 PM<br/>
+            Saturday – Sunday: 7:30 AM – 10:30 PM
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Find Us</h4>
+          <div class="footer-contact-item"><span class="icon">📍</span><p>42 Rajpur Road, Dehradun, Uttarakhand 248001</p></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><p>+91 98765 43210</p></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Clouds &amp; Cinnamon.</span>
+        <span>Simple &amp; cozy in the Doon Valley ☁️</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script src="menu-data.js"></script>
+  <script>
+    let currentCategory = 'all';
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      container.innerHTML = '';
+
+      const categoriesToShow = currentCategory === 'all'
+        ? MENU_CATEGORIES.filter(c => c.id !== 'all')
+        : MENU_CATEGORIES.filter(c => c.id === currentCategory);
+
+      categoriesToShow.forEach(cat => {
+        const items = MENU_ITEMS.filter(item => item.category === cat.id);
+        if (items.length === 0) return;
+
+        const secDiv = document.createElement('div');
+        secDiv.className = 'cat-section';
+        secDiv.id = `cat-${cat.id}`;
+
+        secDiv.innerHTML = `
+          <div class="cat-title-row">
+            <h2 class="cat-title">${cat.icon} ${cat.name}</h2>
+            <span class="cat-count">${items.length} items</span>
+          </div>
+          <div class="clean-menu-grid">
+            ${items.map(item => `
+              <div class="clean-menu-card">
+                <div>
+                  <div class="clean-card-header">
+                    <div class="clean-card-title-wrap">
+                      <span class="veg-symbol" title="100% Vegetarian"></span>
+                      <h3 class="clean-card-name">${item.name}</h3>
+                    </div>
+                    <span class="clean-card-price">₹${item.price}</span>
+                  </div>
+                  <p class="clean-card-desc">${item.description}</p>
+                </div>
+                <div class="clean-card-footer">
+                  <button class="clean-add-btn" onclick="addToCart('${item.id}')">+ Add</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        container.appendChild(secDiv);
+      });
+    }
+
+    function filterCategory(catId, btn) {
+      currentCategory = catId;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMenu();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

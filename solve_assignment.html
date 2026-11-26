@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generating DOCX Solution...</title>
+    <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; background-color: #f4f7f6; color: #333; text-align: center;
+        }
+        .loader {
+            border: 4px solid #eaeaea; border-top: 4px solid #4CAF50; border-radius: 50%;
+            width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        button {
+            margin-top: 20px; padding: 12px 24px; background-color: #4CAF50; color: white;
+            border: none; border-radius: 8px; font-size: 16px; cursor: pointer;
+        }
+        button:hover { background-color: #45a049; }
+        
+        #doc-content { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="loader" id="loader"></div>
+    <h2 id="status">Updating Formatting & Font Sizes...</h2>
+    <p>Please wait while we generate your updated presentation.</p>
+    <button onclick="generateDocx()" id="retryBtn" style="display:none;">Download Presentation</button>
+
+    <!-- The content to be converted into a Word document -->
+    <div id="doc-content">
+        <!-- Everything is wrapped in standard styling with 12pt default -->
+        <div style="font-family: Arial, sans-serif; font-size: 12pt; color: #000000; line-height: 1.5;">
+            
+            <div style="text-align: center; font-size: 16pt; font-weight: bold; margin-bottom: 10px;">CLASS ASSIGNMENT SOLUTION</div>
+            <div style="text-align: center; font-size: 14pt; font-weight: bold; margin-bottom: 20px;">Unit I: Algorithmic Problem Solving</div>
+            
+            <div style="font-size: 14pt; font-weight: bold; border-bottom: 1px solid #000; margin-top: 20px; margin-bottom: 10px;">Section A &ndash; Short Answer Questions</div>
+            
+            <p style="font-size: 12pt;"><strong>Q1. What is meant by cognition? Name any two cognitive processes involved in problem solving.</strong><br>
+            <strong>Answer:</strong> Cognition refers to the mental processes involved in gaining knowledge, understanding, and thought.<br>
+            Two processes: <strong>1. Memory</strong> (recalling information) and <strong>2. Attention</strong> (focusing on details).</p>
+            
+            <p style="font-size: 12pt;"><strong>Q2. List the four steps of Polya&rsquo;s problem-solving framework in the correct order.</strong><br>
+            <strong>Answer:</strong><br>
+            1. Understand the problem.<br>
+            2. Devise a plan.<br>
+            3. Carry out the plan.<br>
+            4. Look back (verify your result).</p>
+            
+            <p style="font-size: 12pt;"><strong>Q3. What is functional fixedness? Give one suitable example.</strong><br>
+            <strong>Answer:</strong> Functional fixedness is a cognitive bias that limits a person to using an object only in the way it is traditionally used.<br>
+            <strong>Example:</strong> Struggling to tighten a screw because you don't have a screwdriver, completely ignoring that a coin could do the job perfectly.</p>
+            
+            <p style="font-size: 12pt;"><strong>Q4. Differentiate between functional fixedness and mental set in one or two points.</strong><br>
+            <strong>Answer:</strong><br>
+            &bull; <strong>Functional fixedness</strong> is specific to <em>physical objects</em> (not seeing alternative uses for tools).<br>
+            &bull; <strong>Mental set</strong> applies to <em>problem-solving strategies</em> (sticking to an old method because it worked in the past, even if it's inefficient now).</p>
+            
+            <p style="font-size: 12pt;"><strong>Q5. What is the basic idea behind Means-Ends Analysis (MEA)?</strong><br>
+            <strong>Answer:</strong> MEA is a strategy where you evaluate the difference between your current state and your goal state. You then take actions (often by creating subgoals) to systematically reduce that difference until the goal is reached.</p>
+            
+
+            <div style="font-size: 14pt; font-weight: bold; border-bottom: 1px solid #000; margin-top: 30px; margin-bottom: 10px;">Section B &ndash; Application-Based Questions</div>
+
+            <p style="font-size: 12pt;"><strong>Q6. Applying Polya&rsquo;s Theory: A rectangular garden has a perimeter of 50 m. Its length is 15 m. Find its width and area.</strong><br>
+            <strong>Answer:</strong><br>
+            <strong>a) Understand the Problem:</strong> We need to calculate the Width and Area, given Perimeter (50m) and Length (15m).<br>
+            <strong>b) Devise a Plan:</strong> Use the formula <code>P = 2 &times; (Length + Width)</code> to solve for Width. Then use <code>Area = Length &times; Width</code>.<br>
+            <strong>c) Carry Out the Plan:</strong><br>
+            &bull; 50 = 2 &times; (15 + Width)<br>
+            &bull; 25 = 15 + Width &rarr; <strong>Width = 10m</strong><br>
+            &bull; Area = 15m &times; 10m = <strong>150m&sup2;</strong><br>
+            <strong>d) Look Back:</strong> Let's verify: <code>2 &times; (15 + 10) = 50</code>. It's mathematically correct.</p>
+            
+            <p style="font-size: 12pt; font-style: italic;">AI-Generated Diagram:</p>
+            <p style="text-align: center;">
+                <!-- Using the generated image file -->
+                <img src="file:///C:/Users/MANOJ%20KUMAR/.gemini/antigravity-ide/brain/9d22a4c6-1d35-491a-bd6d-69062cc71ad3/garden_diagram_1789676698178.jpg" alt="Garden Diagram" width="300">
+            </p>
+            
+
+            <p style="font-size: 12pt; margin-top: 20px;"><strong>Q7. Identify the Problem-Solving Barrier: A student has always solved math problems by directly applying formulas. When given a new problem requiring a diagram, they continue trying formulas.</strong><br>
+            <strong>Answer:</strong><br>
+            <strong>a) Barrier:</strong> Mental Set (negative transfer).<br>
+            <strong>b) Why it occurs:</strong> The brain relies on cognitive shortcuts. Because formulas worked successfully in the past, the student instinctively sticks to them, blinding them to new visual approaches.<br>
+            <strong>c) How to overcome:</strong> Take a short break (incubation) to clear the mind, or adopt a strict rule to always draw a rough sketch before writing down any math.</p>
+            
+
+            <div style="font-size: 14pt; font-weight: bold; border-bottom: 1px solid #000; margin-top: 30px; margin-bottom: 10px;">Section C &ndash; Analytical / Higher-Order Question</div>
+
+            <p style="font-size: 12pt;"><strong>Q8. Means-Ends Analysis: Student attendance management program.</strong><br>
+            <strong>Answer:</strong><br>
+            <strong>Current State:</strong> Raw, unorganized attendance data exists.<br>
+            <strong>Desired Goal:</strong> A program that generates percentages and isolates students below 75%.</p>
+            
+            <p style="font-size: 12pt;"><strong>Subgoals and Actions:</strong><br>
+            &bull; <strong>1. Input Data:</strong> Write a module to collect the total classes held and days attended for each student.<br>
+            &bull; <strong>2. Calculate %:</strong> Create a loop that applies the math <code>(Attended / Total) &times; 100</code> to get the percentage.<br>
+            &bull; <strong>3. Filter Data:</strong> Implement an <code>if</code> condition (<code>percentage &lt; 75%</code>) to flag defaulters and print the list.</p>
+            
+            <p style="font-size: 12pt;"><strong>Why dividing helps:</strong> Breaking a large programming task into manageable, sequential steps (Input &rarr; Calculate &rarr; Filter) reduces cognitive overload and allows the programmer to test each part individually.</p>
+            
+            <p style="font-size: 12pt; font-style: italic;">Flowchart Representation:</p>
+            <!-- A clean, normal text-based flow representation -->
+            <table style="width: 80%; margin: 0 auto; text-align: center; border-collapse: collapse; font-size: 12pt; color: #000;">
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #000;"><strong>1. Raw Data Input</strong><br>(Total & Attended)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px; font-size: 16pt;">&darr;</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #000;"><strong>2. Calculation Module</strong><br>((Attended / Total) * 100)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px; font-size: 16pt;">&darr;</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #000;"><strong>3. Conditional Filter</strong><br>(If Percentage &lt; 75%)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px; font-size: 16pt;">&darr;</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #000;"><strong>4. Goal State</strong><br>(Defaulter Report Generated)</td>
+                </tr>
+            </table>
+            
+            <br><br><br>
+            
+            <!-- Handwritten References Section with LLM Credit -->
+            <div style="font-family: 'Comic Sans MS', 'Brush Script MT', cursive; font-size: 12pt; text-align: left; padding: 15px; border-top: 1px dashed #000;">
+                <div style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">References & Credits:</div>
+                <ul style="list-style-type: square; margin-top: 0;">
+                    <li>George Polya's "How to Solve It" (1945) - Problem Solving Framework</li>
+                    <li>Karl Duncker (1935) - Functional Fixedness</li>
+                    <li>Allen Newell & Herbert A. Simon (1959) - Means-Ends Analysis</li>
+                    <li><strong>AI Diagram Generation:</strong> Visualized using Gemini Image Synthesis.</li>
+                    <li><strong>Co-Authored & Solved By:</strong> Assisted by AI (Large Language Model) - Thanks for having me on the team! 😊</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function generateDocx() {
+            try {
+                var contentElement = document.getElementById('doc-content');
+                var htmlContent = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="utf-8">
+                        <title>Assignment Solution</title>
+                    </head>
+                    <body style="background-color: #ffffff; color: #000000;">
+                        ${contentElement.innerHTML}
+                    </body>
+                    </html>
+                `;
+
+                var converted = htmlDocx.asBlob(htmlContent, {orientation: 'portrait', margins: {top: 720}});
+                saveAs(converted, 'Formatted_Assignment_Solution.docx');
+                
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('status').innerText = "Perfectly Formatted Word Document Generated!";
+                document.getElementById('status').style.color = "#4CAF50";
+                document.getElementById('retryBtn').style.display = 'block';
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('status').innerText = "Error generating document.";
+                document.getElementById('status').style.color = "red";
+            }
+        }
+
+        window.onload = function() {
+            setTimeout(generateDocx, 1000); 
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — Clouds &amp; Cinnamon | Dehradun Café</title>
+  <meta name="description" content="Explore photos of Clouds & Cinnamon — Dehradun's most aesthetic café with mountain views, artisan coffee, and beautiful interiors."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .gallery-hero { position:relative; height:350px; display:flex; align-items:center; justify-content:center; overflow:hidden; margin-top:72px; }
+    .gallery-hero-bg { position:absolute; inset:0; background:url('cafe_exterior.jpg') center/cover; filter:brightness(0.4); }
+    .gallery-hero-content { position:relative; z-index:2; text-align:center; }
+    .gallery-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(36px,6vw,68px); color:var(--white); margin-bottom:10px; }
+    .gallery-hero p { font-size:17px; color:rgba(255,255,255,0.7); }
+
+    /* FILTER */
+    .gal-filter { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:32px 0 40px; }
+    .gf-btn {
+      padding:10px 24px; border-radius:40px; border:2px solid rgba(44,26,14,0.15);
+      background:var(--white); font-family:'Outfit',sans-serif; font-size:13px; font-weight:600;
+      cursor:pointer; transition:var(--transition); color:var(--text-mid);
+    }
+    .gf-btn.active, .gf-btn:hover { background:linear-gradient(135deg,var(--gold),var(--brown-warm)); color:var(--white); border-color:transparent; }
+
+    /* MASONRY-STYLE GRID */
+    .photo-grid { columns:3; column-gap:16px; padding-bottom:80px; }
+    .photo-item { break-inside:avoid; margin-bottom:16px; position:relative; border-radius:var(--radius-md); overflow:hidden; cursor:pointer; }
+    .photo-item img { width:100%; display:block; transition:transform 0.5s ease; }
+    .photo-item:hover img { transform:scale(1.06); }
+    .photo-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(44,26,14,0.75), transparent 50%);
+      opacity:0; transition:var(--transition);
+      display:flex; align-items:flex-end; padding:20px;
+    }
+    .photo-item:hover .photo-overlay { opacity:1; }
+    .photo-caption { color:var(--white); font-family:'Playfair Display',serif; font-size:16px; font-weight:600; }
+
+    /* LIGHTBOX */
+    .lightbox { position:fixed; inset:0; background:rgba(10,5,2,0.92); z-index:3000; display:none; align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox-img { max-width:90vw; max-height:85vh; border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); }
+    .lightbox-close {
+      position:absolute; top:24px; right:28px;
+      font-size:36px; color:var(--white); cursor:pointer; opacity:0.7;
+      transition:var(--transition); background:none; border:none; line-height:1;
+    }
+    .lightbox-close:hover { opacity:1; transform:scale(1.2); }
+    .lightbox-caption { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); color:var(--white); font-family:'Playfair Display',serif; font-size:18px; text-align:center; }
+
+    @media (max-width:768px) { .photo-grid { columns:2; } }
+    @media (max-width:500px) { .photo-grid { columns:1; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">☁️</div>
+      <div class="brand-text"><span class="brand-name">Clouds &amp; Cinnamon</span><span class="brand-sub">Dehradun · Est. 2019</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order <span class="nav-cart-badge">0</span></a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html#reserve" class="nav-reserve">Reserve a Table</a></li>
+    </ul>
+  </nav>
+
+  <div class="gallery-hero">
+    <div class="gallery-hero-bg"></div>
+    <div class="gallery-hero-content">
+      <span style="font-size:11px; color:var(--gold-light); letter-spacing:4px; text-transform:uppercase; font-weight:700; display:block; margin-bottom:12px;">📸 Our Gallery</span>
+      <h1>Captured <em style="color:var(--gold-light); font-style:italic;">Moments</em></h1>
+      <p>Every frame a feeling — food, ambience &amp; life at Clouds &amp; Cinnamon</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="gal-filter">
+      <button class="gf-btn active" onclick="filterGal('all', this)">🌿 All</button>
+      <button class="gf-btn" onclick="filterGal('food', this)">🍽️ Food</button>
+      <button class="gf-btn" onclick="filterGal('drinks', this)">☕ Drinks</button>
+      <button class="gf-btn" onclick="filterGal('ambience', this)">🏠 Ambience</button>
+      <button class="gf-btn" onclick="filterGal('desserts', this)">🍰 Desserts</button>
+    </div>
+
+    <div class="photo-grid" id="photoGrid">
+      <div class="photo-item" data-cat="ambience" onclick="openLight(this, 'Mountain Nook — Our Cozy Exterior')">
+        <img src="cafe_exterior.jpg" alt="Cafe Exterior"/>
+        <div class="photo-overlay"><span class="photo-caption">Mountain Nook</span></div>
+      </div>
+      <div class="photo-item" data-cat="drinks" onclick="openLight(this, 'Artisan Coffee Bar')">
+        <img src="coffee_drinks.jpg" alt="Coffee Drinks"/>
+        <div class="photo-overlay"><span class="photo-caption">Artisan Coffee Bar</span></div>
+      </div>
+      <div class="photo-item" data-cat="food" onclick="openLight(this, 'Our Beautiful Food Spread')">
+        <img src="cafe_food_spread.jpg" alt="Food Spread"/>
+        <div class="photo-overlay"><span class="photo-caption">Fresh &amp; Local Spread</span></div>
+      </div>
+      <div class="photo-item" data-cat="ambience" onclick="openLight(this, 'Warm Interiors with Himalayan Views')">
+        <img src="cafe_hero.jpg" alt="Cafe Interior"/>
+        <div class="photo-overlay"><span class="photo-caption">Cozy Himalayan Interiors</span></div>
+      </div>
+      <div class="photo-item" data-cat="desserts" onclick="openLight(this, 'Our Stunning Desserts')">
+        <img src="desserts_plate.jpg" alt="Desserts"/>
+        <div class="photo-overlay"><span class="photo-caption">Sweet Creations</span></div>
+      </div>
+      <div class="photo-item" data-cat="food" onclick="openLight(this, 'Farm-to-table freshness')">
+        <img src="cafe_food_spread.jpg" alt="Fresh Food"/>
+        <div class="photo-overlay"><span class="photo-caption">Farm to Table</span></div>
+      </div>
+      <div class="photo-item" data-cat="drinks" onclick="openLight(this, 'Morning Brews')">
+        <img src="coffee_drinks.jpg" alt="Coffee"/>
+        <div class="photo-overlay"><span class="photo-caption">Morning Ritual</span></div>
+      </div>
+      <div class="photo-item" data-cat="ambience" onclick="openLight(this, 'The View That Steals Hearts')">
+        <img src="cafe_exterior.jpg" alt="Cafe View"/>
+        <div class="photo-overlay"><span class="photo-caption">View From Our Garden</span></div>
+      </div>
+      <div class="photo-item" data-cat="desserts" onclick="openLight(this, 'Belgian Waffles &amp; More')">
+        <img src="desserts_plate.jpg" alt="Waffles"/>
+        <div class="photo-overlay"><span class="photo-caption">Waffle Dreams</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+    <img src="" alt="" id="lightboxImg" class="lightbox-img"/>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand" style="margin-bottom:0;">
+            <div class="brand-icon">☁️</div>
+            <div class="brand-text"><span class="brand-name">Clouds &amp; Cinnamon</span><span class="brand-sub">Dehradun · Est. 2019</span></div>
+          </a>
+          <p class="footer-desc">A cozy escape in the misty Doon Valley.</p>
+          <div class="footer-social"><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">📘</a><a href="#" class="social-btn">🐦</a></div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul>
+          <li><a href="index.html">Home</a></li><li><a href="menu.html">Our Menu</a></li>
+          <li><a href="order.html">Order Online</a></li><li><a href="contact.html">Contact Us</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Find Us</h4>
+          <div class="footer-contact-item"><span class="icon">📍</span><p>42, Rajpur Road, Dehradun, Uttarakhand 248001</p></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><p>+91 98765 43210</p></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><p>Mon–Sun: 8:00 AM – 10:00 PM</p></div>
+        </div>
+        <div class="footer-col"><h4>Tag Us!</h4><p style="font-size:14px; color:rgba(255,255,255,0.55); margin-top:8px; line-height:1.8;">Share your moments at Clouds &amp; Cinnamon using<br/><strong style="color:var(--gold-light);">#CloudsAndCinnamon</strong><br/>#DehradunCafe #DoonValley</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 Clouds &amp; Cinnamon.</span><span>Made with ☁️ &amp; ❤️</span></div>
+    </div>
+  </footer>
+
+  <script src="menu-data.js"></script>
+  <script>
+    function filterGal(cat, btn) {
+      document.querySelectorAll('.gf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.photo-item').forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+    function openLight(el, cap) {
+      const img = el.querySelector('img');
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxCaption').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e) { if (e.target === document.getElementById('lightbox')) document.getElementById('lightbox').classList.remove('open'); }
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.opacity=1; e.target.style.transform='translateY(0)'; } }), { threshold: 0.1 });
+    document.querySelectorAll('.photo-item').forEach(el => { el.style.opacity=0; el.style.transform='translateY(20px)'; el.style.transition='opacity 0.5s ease, transform 0.5s ease'; obs.observe(el); });
+  </script>
+</body>
+</html>
